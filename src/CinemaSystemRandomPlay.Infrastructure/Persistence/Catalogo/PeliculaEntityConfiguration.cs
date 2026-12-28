@@ -33,5 +33,10 @@ public class PeliculaEntityConfiguration : IEntityTypeConfiguration<Pelicula>
 
         builder.Property(p => p.Activa)
             .IsRequired();
+
+        builder.PrimitiveCollection(p => p.Generos)
+            .IsRequired()
+            .ElementType()
+            .HasConversion<string>();
     }
 }

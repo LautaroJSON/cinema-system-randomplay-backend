@@ -31,7 +31,8 @@ public class ListarPeliculasQueryHandler
                 pelicula.DuracionMinutos,
                 pelicula.Clasificacion.ToString(),
                 pelicula.ImagenUrl,
-                SinFuncionesDisponibles: !tieneFunciones));
+                SinFuncionesDisponibles: !tieneFunciones,
+                Generos: pelicula.Generos.Select(g => g.ToString()).ToList()));
         }
 
         return resultado;

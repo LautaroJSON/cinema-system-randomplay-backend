@@ -183,6 +183,10 @@ namespace CinemaSystemRandomPlay.Infrastructure.Migrations
                     b.Property<int>("DuracionMinutos")
                         .HasColumnType("integer");
 
+                    b.PrimitiveCollection<string[]>("Generos")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
                     b.Property<string>("ImagenUrl")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");

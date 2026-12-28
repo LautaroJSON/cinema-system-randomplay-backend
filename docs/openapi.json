@@ -1429,7 +1429,8 @@
           "clasificacion",
           "sinopsis",
           "imagenUrl",
-          "sinFuncionesDisponibles"
+          "sinFuncionesDisponibles",
+          "generos"
         ],
         "type": "object",
         "properties": {
@@ -1467,6 +1468,13 @@
           "sinFuncionesDisponibles": {
             "type": "boolean",
             "description": "`true` si hoy no quedan funciones de la película."
+          },
+          "generos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Géneros de la película, por ejemplo `Accion` o `CienciaFiccion`; puede estar vacía."
           }
         }
       },
@@ -1477,7 +1485,8 @@
           "duracionMinutos",
           "clasificacion",
           "imagenUrl",
-          "sinFuncionesDisponibles"
+          "sinFuncionesDisponibles",
+          "generos"
         ],
         "type": "object",
         "properties": {
@@ -1511,6 +1520,13 @@
           "sinFuncionesDisponibles": {
             "type": "boolean",
             "description": "`true` si hoy no quedan funciones de la película."
+          },
+          "generos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Géneros de la película, por ejemplo `Accion` o `CienciaFiccion`; puede estar vacía."
           }
         }
       },

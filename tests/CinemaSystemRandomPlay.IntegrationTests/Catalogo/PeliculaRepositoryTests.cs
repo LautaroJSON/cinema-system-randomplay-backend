@@ -67,6 +67,20 @@ public class PeliculaRepositoryTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ObtenerPorId_ConGeneros_LosRecuperaDeLaBase()
+    {
+        var pelicula = new Pelicula(Guid.NewGuid(), "Alien", 117, Clasificacion.Mas16, "Sinopsis",
+            generos: [Genero.CienciaFiccion, Genero.Suspenso]);
+        _dbContext.Peliculas.Add(pelicula);
+        await _dbContext.SaveChangesAsync();
+        _dbContext.ChangeTracker.Clear();
+
+        var resultado = await new PeliculaRepository(_dbContext).ObtenerPorId(pelicula.Id);
+
+        Assert.Equal([Genero.CienciaFiccion, Genero.Suspenso], resultado!.Generos);
+    }
+
+    [Fact]
     public async Task ObtenerPorId_ConIdInexistente_DevuelveNull()
     {
         var repository = new PeliculaRepository(_dbContext);

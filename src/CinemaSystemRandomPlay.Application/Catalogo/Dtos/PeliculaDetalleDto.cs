@@ -7,4 +7,5 @@ public record PeliculaDetalleDto(
     string Clasificacion,
     string Sinopsis,
     string? ImagenUrl,
-    bool SinFuncionesDisponibles);
+    bool SinFuncionesDisponibles,
+    IReadOnlyList<string> Generos);

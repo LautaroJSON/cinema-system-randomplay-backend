@@ -33,28 +33,32 @@ public static partial class DevDataSeeder
             169,
             Clasificacion.ATP,
             "En un futuro en el que la Tierra se vuelve inhabitable, un grupo de astronautas viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad.",
-            imagenUrl: "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg"),
+            imagenUrl: "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",
+            generos: [Genero.CienciaFiccion, Genero.Aventura, Genero.Drama]),
         new(
             PeliculaDemoDuneId,
             "Dune",
             155,
             Clasificacion.Mas13,
             "Paul Atreides, heredero de una familia noble, llega con los suyos a Arrakis, el planeta desértico del que depende la sustancia más valiosa del universo.",
-            imagenUrl: "https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg"),
+            imagenUrl: "https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg",
+            generos: [Genero.CienciaFiccion, Genero.Aventura, Genero.Accion]),
         new(
             PeliculaDemoRelatosSalvajesId,
             "Relatos salvajes",
             122,
             Clasificacion.Mas16,
             "Seis historias independientes de personas comunes que, empujadas al límite, pierden el control y se dejan llevar por el placer de la venganza.",
-            imagenUrl: "https://upload.wikimedia.org/wikipedia/en/5/5e/Relatos_salvajes.jpg"),
+            imagenUrl: "https://upload.wikimedia.org/wikipedia/en/5/5e/Relatos_salvajes.jpg",
+            generos: [Genero.Comedia, Genero.Drama, Genero.Suspenso]),
         new(
             PeliculaDemoSecretoDeSusOjosId,
             "El secreto de sus ojos",
             129,
             Clasificacion.Mas16,
             "Un empleado judicial retirado decide escribir una novela sobre un crimen que investigó veinticinco años atrás y que todavía no puede olvidar.",
-            imagenUrl: "https://upload.wikimedia.org/wikipedia/en/9/91/Cartel-nuevo-de-el-secreto-de-sus-ojos.jpg"),
+            imagenUrl: "https://upload.wikimedia.org/wikipedia/en/9/91/Cartel-nuevo-de-el-secreto-de-sus-ojos.jpg",
+            generos: [Genero.Crimen, Genero.Drama, Genero.Suspenso, Genero.Romance]),
     ];
 
     public static async Task SeedAsync(CinemaDbContext dbContext, CancellationToken cancellationToken = default)
@@ -74,6 +78,17 @@ public static partial class DevDataSeeder
             .Where(p => idsDemo.Contains(p.Id) && p.Titulo.EndsWith(SufijoDemoAnterior))
             .ExecuteUpdateAsync(s => s.SetProperty(
                 p => p.Titulo, p => p.Titulo.Substring(0, p.Titulo.Length - SufijoDemoAnterior.Length)), cancellationToken);
+
+        // Las bases sembradas antes de que existieran los géneros los tienen vacíos: se completan una vez.
+        var generosDemo = peliculasDemo.ToDictionary(p => p.Id, p => p.Generos);
+        var peliculasGuardadas = await dbContext.Peliculas
+            .Where(p => idsDemo.Contains(p.Id))
+            .ToListAsync(cancellationToken);
+
+        foreach (var pelicula in peliculasGuardadas.Where(p => p.Generos.Count == 0))
+            pelicula.AsignarGeneros(generosDemo[pelicula.Id]);
+
+        await dbContext.SaveChangesAsync(cancellationToken);
 
         var ahora = DateTimeOffset.Now;
         var finDeHoy = new DateTimeOffset(ahora.Date, ahora.Offset).AddDays(1);
