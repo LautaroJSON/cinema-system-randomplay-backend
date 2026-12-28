@@ -11,12 +11,13 @@ public class Pelicula
     public string Sinopsis { get; private set; } = string.Empty;
     public string? ImagenUrl { get; private set; }
     public bool Activa { get; private set; }
+    public IReadOnlyList<Genero> Generos { get; private set; } = [];
 
     private Pelicula()
     {
     }
 
-    public Pelicula(Guid id, string titulo, int duracionMinutos, Clasificacion clasificacion, string sinopsis, bool activa = true, string? imagenUrl = null)
+    public Pelicula(Guid id, string titulo, int duracionMinutos, Clasificacion clasificacion, string sinopsis, bool activa = true, string? imagenUrl = null, IEnumerable<Genero>? generos = null)
     {
         if (string.IsNullOrWhiteSpace(titulo))
             throw new DomainException("El título de la película no puede estar vacío.");
@@ -36,5 +37,17 @@ public class Pelicula
         Sinopsis = sinopsis ?? string.Empty;
         ImagenUrl = imagenUrl;
         Activa = activa;
+        AsignarGeneros(generos ?? []);
+    }
+
+    /// <summary>Reemplaza los géneros de la película; los repetidos se guardan una sola vez.</summary>
+    public void AsignarGeneros(IEnumerable<Genero> generos)
+    {
+        var nuevos = generos.Distinct().ToArray();
+
+        if (nuevos.Any(g => !Enum.IsDefined(g)))
+            throw new DomainException("El género de la película no es válido.");
+
+        Generos = nuevos;
     }
 }

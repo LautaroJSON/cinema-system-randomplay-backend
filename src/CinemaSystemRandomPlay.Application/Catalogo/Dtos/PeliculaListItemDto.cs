@@ -6,4 +6,5 @@ public record PeliculaListItemDto(
     int DuracionMinutos,
     string Clasificacion,
     string? ImagenUrl,
-    bool SinFuncionesDisponibles);
+    bool SinFuncionesDisponibles,
+    IReadOnlyList<string> Generos);

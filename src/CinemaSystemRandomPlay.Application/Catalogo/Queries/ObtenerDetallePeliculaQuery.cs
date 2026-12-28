@@ -33,6 +33,7 @@ public class ObtenerDetallePeliculaQueryHandler
             pelicula.Clasificacion.ToString(),
             pelicula.Sinopsis,
             pelicula.ImagenUrl,
-            SinFuncionesDisponibles: !tieneFunciones);
+            SinFuncionesDisponibles: !tieneFunciones,
+            Generos: pelicula.Generos.Select(g => g.ToString()).ToList());
     }
 }

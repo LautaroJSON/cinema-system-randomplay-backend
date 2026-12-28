@@ -64,4 +64,21 @@ public class PeliculaTests
         Assert.Throws<DomainException>(() =>
             new Pelicula(Guid.NewGuid(), "Matrix", duracionInvalida, Clasificacion.ATP, "Sinopsis."));
     }
+
+    [Fact]
+    public void AsignarGeneros_ConRepetidos_LosGuardaUnaSolaVez()
+    {
+        var pelicula = new Pelicula(Guid.NewGuid(), "Matrix", 136, Clasificacion.Mas13, "Sinopsis.",
+            generos: [Genero.Accion, Genero.CienciaFiccion, Genero.Accion]);
+
+        Assert.Equal([Genero.Accion, Genero.CienciaFiccion], pelicula.Generos);
+    }
+
+    [Fact]
+    public void AsignarGeneros_ConValorFueraDelEnum_LanzaDomainException()
+    {
+        var pelicula = new Pelicula(Guid.NewGuid(), "Matrix", 136, Clasificacion.Mas13, "Sinopsis.");
+
+        Assert.Throws<DomainException>(() => pelicula.AsignarGeneros([(Genero)999]));
+    }
 }
